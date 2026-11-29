@@ -222,6 +222,16 @@ jobs:
           for f in bin/jps-64 bin/jps-32 dist/index; do
             openssl pkeyutl -verify -pubin -inkey pub.pem -rawin -in "$f" -sigfile "$f.sig"
           done
+      - name: Dağıtım paketleri (.deb, .tar.gz) ve paket listesi
+        run: |
+          VER=$(sed -n 's/^version = "\(.*\)"/\1/p' forge/Cargo.toml | head -n1)
+          mkdir -p release
+          bash scripts/package-dist.sh amd64 x86_64 bin/jps-64 "$VER" release
+          bash scripts/package-dist.sh i386 i686 bin/jps-32 "$VER" release
+          (cd release && sha256sum *.deb *.tar.gz > SHA256SUMS)
+          for f in release/*.deb release/*.tar.gz release/SHA256SUMS; do bin/jps-64 sign-file "$f"; done
+          ls -la release
+          python3 scripts/gen-docs.py --index dist/index --md dist/PACKAGES.md --no-readme
       - name: Paketleri Release'e yükle
         run: |
           REPO=${{ github.repository }}; RUN=${{ github.run_id }}
@@ -244,6 +254,29 @@ jobs:
           git add -A
           git commit -q -m "repo: ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" repo:repo
+      - name: Sürüm Release'i (.deb ve .tar.gz)
+        run: |
+          REPO=${{ github.repository }}
+          VER=$(sed -n 's/^version = "\(.*\)"/\1/p' forge/Cargo.toml | head -n1)
+          . dist/STATS.txt
+          cat > release-notes.md <<NOTES
+          # jps $VER
+
+          Distribution-independent package manager (static binaries, works on any Linux with the same CPU architecture).
+
+          - Packages in the repository: ${amd64:-?} for amd64, ${i386:-?} for i386
+          - .deb (Debian, Ubuntu and derivatives): dpkg -i jubatus-forge_${VER}_amd64.deb
+          - .tar.gz (any distribution): extract, then run: sudo ./install.sh
+          - Verify: sha256sum -c SHA256SUMS, or jps verify-file FILE (every file has a .sig)
+
+          Türkçe: her Linux dağıtımında çalışan, imzalı ve statik paket yöneticisi. Debian/Ubuntu için .deb, diğerleri için .tar.gz.
+          NOTES
+          if gh release view "v$VER" --repo "$REPO" >/dev/null 2>&1; then
+            gh release edit "v$VER" --repo "$REPO" --notes-file release-notes.md
+          else
+            gh release create "v$VER" --repo "$REPO" --title "jps $VER" --notes-file release-notes.md
+          fi
+          gh release upload "v$VER" --repo "$REPO" --clobber release/*
       - name: Eski paket Release'lerini temizle
         run: |
           REPO=${{ github.repository }}; RUN=${{ github.run_id }}

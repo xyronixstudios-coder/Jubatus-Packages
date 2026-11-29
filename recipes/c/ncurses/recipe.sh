@@ -1,6 +1,6 @@
 name=ncurses
 version=6.5
-desc="Terminal kütüphanesi: terminfo veritabanı, tput, clear, infocmp, tic"
+desc="Terminal library: terminfo database, tput, clear, infocmp, tic"
 src_url=https://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz
 sysroot=yes
 deps=""

@@ -1,0 +1,65 @@
+.TH JPS 1 "" "Jubatus Forge"
+.SH NAME
+jps \- distribution-independent package manager for .jps packages
+.SH SYNOPSIS
+.B jps
+.I command
+[\fIoptions\fR]
+.SH DESCRIPTION
+.B jps
+installs signed, self-contained
+.I .jps
+packages on any Linux distribution. Packages are static binaries or plain data
+installed under /usr/local, so they do not depend on dpkg, rpm or the distribution's libc.
+Every package and every repository index is verified with Ed25519 signatures.
+.SH COMMANDS
+.TP
+.B update, upgrade, search, show
+Refresh the package index, upgrade installed packages, search the repositories, show package details.
+.TP
+.B install \fIname\fR... | \fIfile.jps\fR
+Install packages by name from the repositories (dependencies are resolved) or from a local file.
+.TP
+.B remove \fIname\fR, autoremove, list, files, owns, check
+Remove packages, remove unneeded dependencies, list installed packages, list package files,
+find the owner of a file, verify installed files against their checksums.
+.TP
+.B hold \fIname\fR, unhold \fIname\fR
+Keep a package at its current version.
+.TP
+.B repo add|list|remove
+Manage additional repositories. Adding a repository trusts its signing key.
+.TP
+.B init, build, info, contents, verify, extract
+Create, build, inspect and verify .jps packages.
+.TP
+.B keygen, sign, sign-file, verify-file, trust, untrust, trust-repo
+Key management and signing. Signatures written by sign-file can be verified with openssl.
+.TP
+.B self-update
+Update jps itself (the signature of the new binary is verified).
+.TP
+.B desktop-install, desktop-remove
+Register .jps icons, thumbnails and the double-click installer with the desktop.
+.SH ENVIRONMENT
+.TP
+.B JPS_LANG
+Message language (tr, en). Default: taken from LC_ALL, LC_MESSAGES or LANG; unsupported languages use English.
+.TP
+.B JPS_REPO
+Use a single repository URL instead of the configured ones.
+.TP
+.B JPS_PROXY
+HTTP(S) proxy for the built-in downloader.
+.SH FILES
+.TP
+.I /etc/jps/repo.conf, /etc/jps/repo.d/*.list
+Repository configuration. The first repository wins when package names collide.
+.TP
+.I /etc/jps/trusted/*.pub
+Trusted public keys.
+.TP
+.I /var/lib/jps, /var/lib/jps-repo, /var/cache/jps
+Installed package records, repository indexes, download cache.
+.SH SEE ALSO
+https://github.com/xyronixstudios-coder/Jubatus-Packages

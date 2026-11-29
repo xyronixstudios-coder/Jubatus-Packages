@@ -255,7 +255,7 @@ run_go() {          # ad modül
     ver=$(go version -m "$bin" | awk '$1=="mod"{print $3; exit}')
     ver=${ver#v}; ver=${ver%%+*}
     case "$ver" in [0-9]*) ;; *) echo "geçersiz sürüm: $ver"; exit 1 ;; esac
-    write_control "$1" "$ver" "" "Go aracı: $2" "go:$2" ""
+    write_control "$1" "$ver" "" "Go tool: $2" "go:$2" ""
   )
 }
 
@@ -278,9 +278,22 @@ run_font() {        # zip-adı etiket
     [ -n "$(find "$T/root$PREFIX/share/fonts/nerd-fonts/$1" -type f | head -n1)" ] || { echo "yazı tipi dosyası yok"; exit 1; }
     printf '#!/bin/sh\n[ "$JPS_ROOT" = "/" ] || exit 0\ncommand -v fc-cache >/dev/null 2>&1 && fc-cache -f %s/share/fonts >/dev/null 2>&1 || true\n' "$PREFIX" > "$T/JPS/postinst"
     cp "$T/JPS/postinst" "$T/JPS/postrm"; chmod 755 "$T/JPS/postinst" "$T/JPS/postrm"
-    write_control "$pkg" "$ver" "" "Nerd Fonts: $1 (programlama yazı tipi, simge yamalı)" "$url" "$got"
+    write_control "$pkg" "$ver" "" "Nerd Fonts: $1 (patched programming font with icons)" "$url" "$got"
     rm -rf "$d"
   )
+}
+
+snap_desc() {       # hedef-dizin depo -> açıklama
+  local k
+  case "$1" in
+    share/zsh/plugins) k="Zsh plugin" ;;
+    share/zsh/themes) k="Zsh theme" ;;
+    share/tmux/*) k="Tmux plugin" ;;
+    share/vim/*) k="Vim plugin" ;;
+    share/nvim/*) k="Neovim plugin" ;;
+    *) k="Shell/developer script collection" ;;
+  esac
+  printf '%s: %s' "$k" "$2"
 }
 
 run_snap() {        # ad depo hedef açıklama
@@ -297,7 +310,7 @@ run_snap() {        # ad depo hedef açıklama
     tar -xzf "$f" -C "$dest" --strip-components=1
     rm -rf "$dest/.git" "$dest/.github"
     nonempty "$T/root" || { echo "paket boş"; exit 1; }
-    write_control "$1" "0.0.$(date -u +%Y%m%d)" "" "$4" "$url" "$got"
+    write_control "$1" "0.0.$(date -u +%Y%m%d)" "" "$(snap_desc "$3" "$2")" "$url" "$got"
   )
 }
 

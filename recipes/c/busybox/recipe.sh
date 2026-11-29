@@ -1,6 +1,6 @@
 name=busybox
 version=1.36.1
-desc="BusyBox: tek dosyada yüzlerce temel komut (statik; 'busybox ls' gibi çalıştırılır)"
+desc="BusyBox: hundreds of core utilities in one static binary (run as 'busybox ls')"
 src_url=https://busybox.net/downloads/busybox-1.36.1.tar.bz2
 build() {
   make defconfig

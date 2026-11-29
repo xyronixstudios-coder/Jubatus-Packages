@@ -3,4 +3,4 @@ Version: 1.0.0
 Architecture: all
 Maintainer: Jubatus Forge <packages@jubatus.local>
 Depends:
-Description: Dizini sağlama toplamlı tar.gz olarak yedekler ve doğrular
+Description: Backs up a directory as tar.gz with a checksum and verifies it

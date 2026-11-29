@@ -86,7 +86,7 @@ Version: $fver
 Architecture: $arch
 Maintainer: Jubatus Forge <packages@jubatus.local>
 Depends:
-Description: Jubatus Forge - .jps paket yöneticisi
+Description: Jubatus Forge - distro-independent .jps package manager
 CTL
   cat > "$d/JPS/postinst" <<'PI'
 #!/bin/sh
