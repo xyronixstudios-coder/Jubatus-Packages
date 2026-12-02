@@ -1,0 +1,604 @@
+# jps İngilizce kataloğu. Biçim: Türkçe satır, ardından "=> İngilizce" satırı.
+# {} = değişken parça (sıra korunmalı), \n = satır sonu, \s = boşluk, "~~ " = alt dize değiştirme.
+jps: hata:
+=> jps: error:
+
+# ---- yardım metinleri ----
+Jubatus Forge — .jps paket oluşturucu ve yöneticisi
+=> Jubatus Forge — .jps package builder and manager
+Kurulum kökü (varsayılan: /)
+=> Installation root (default: /)
+Bağımlılık/çakışma/mimari denetimlerini atla
+=> Skip dependency/conflict/architecture checks
+preinst/postinst/prerm/postrm betiklerini çalıştırma
+=> Do not run the preinst/postinst/prerm/postrm scripts
+Yeni paket iskeleti oluştur
+=> Create a new package skeleton
+Dizinden .jps paketi üret (JPS/icon.png varsa simge olarak gömer)
+=> Build a .jps package from a directory (embeds JPS/icon.png as the icon if present)
+Paket bilgilerini göster
+=> Show package information
+Paket içeriğini listele
+=> List package contents
+Paketin bütünlüğünü ve imzasını doğrula
+=> Verify a package's integrity and signature
+Paketi kurmadan bir dizine çıkar
+=> Extract a package into a directory without installing it
+Paket kur: depodan ada göre (jps install htop) veya .jps dosyasından
+=> Install packages: by name from the repository (jps install htop) or from a .jps file
+Onay sorma
+=> Do not ask for confirmation
+Dosya hedeflerinde yalnızca güvenilir anahtarla imzalıları kabul et
+=> For file targets, accept only packages signed with a trusted key
+Kurulu paketi kaldır
+=> Remove an installed package
+Kurulu paketleri listele
+=> List installed packages
+Depo paket dizinini indir
+=> Download the repository package index
+Kurulu paketleri depodaki son sürüme yükselt
+=> Upgrade installed packages to the latest repository version
+Depoda ara
+=> Search the repository
+Kütüphane/bağımlılık paketlerini de göster
+=> Also show library/dependency packages
+Depodaki paketin ayrıntılarını göster
+=> Show details of a repository package
+Depo imza anahtarını sistem genelinde güvenilir yap
+=> Trust the repository signing key system-wide
+İndirme önbelleğini temizle
+=> Clean the download cache
+jps kendisini depodaki son sürüme günceller
+=> Update jps itself to the latest version in the repository
+Kurulu dosyaların bütünlüğünü denetle (sağlama toplamı)
+=> Check the integrity of installed files (checksums)
+Kurulu paketin dosyalarını listele
+=> List the files of an installed package
+Bir dosyanın hangi pakete ait olduğunu bul
+=> Find which package owns a file
+Bağımlılık olarak gelip artık gerekmeyen paketleri kaldır
+=> Remove packages that came in as dependencies and are no longer needed
+Depo yönetimi (ekle, listele, kaldır)
+=> Manage repositories (add, list, remove)
+Depo ekle ve imza anahtarını güvenilir yap
+=> Add a repository and trust its signing key
+Tanımlı depoları göster
+=> Show configured repositories
+Depoyu kaldır
+=> Remove a repository
+Paketi mevcut sürümde tut (upgrade dokunmaz); argümansız: tutulanları listele
+=> Hold a package at its current version (upgrade leaves it alone); without arguments: list held packages
+Paket tutmayı kaldır
+=> Release a package hold
+Bir dosyayı imzala (yanına .sig yazar; openssl ile de doğrulanabilir)
+=> Sign a file (writes a .sig next to it; also verifiable with openssl)
+Bir dosyanın .sig imzasını güvenilir anahtarlarla doğrula
+=> Verify a file's .sig signature with the trusted keys
+Güvenilir bir anahtarı kaldır (16 haneli parmak izi)
+=> Remove a trusted key (16-digit fingerprint)
+Ed25519 imza anahtarı üret
+=> Generate an Ed25519 signing key
+Paketi imzala
+=> Sign a package
+Bir anahtarı (.pub veya imzalı .jps) güvenilir yap
+=> Trust a key (a .pub file or a signed .jps)
+Pakete PNG simge göm
+=> Embed a PNG icon into a package
+.jps simgelerini/küçük resimlerini dosya yöneticisine kaydet
+=> Register .jps icons/thumbnails with the file manager
+Masaüstü entegrasyonunu kaldır
+=> Remove desktop integration
+
+# ---- paket biçimi ----
+bilinmeyen sıkıştırma biçimi (data bölümü bozuk)
+=> unknown compression format (data section is corrupt)
+geçersiz bölüm adı: {}
+=> invalid section name: {}
+dosya kesilmiş veya bozuk (.jps)
+=> file is truncated or corrupt (.jps)
+bu bir .jps dosyası değil (magic uyuşmuyor)
+=> this is not a .jps file (magic mismatch)
+geçersiz bölüm sayısı: {}
+=> invalid section count: {}
+bölüm adı utf-8 değil
+=> section name is not utf-8
+bölüm çok büyük
+=> section is too large
+SAĞLAMA HATASI: '{}' bölümü bozuk veya değiştirilmiş
+=> CHECKSUM ERROR: section '{}' is corrupt or has been modified
+tekrarlanan bölüm: {}
+=> duplicate section: {}
+dosya sonunda beklenmeyen fazla veri var
+=> unexpected extra data at the end of the file
+oluşturulamadı: {}
+=> could not create: {}
+okunamadı: {}
+=> could not read: {}
+{} okunamadı
+=> could not read {}
+control satır {}: 'Anahtar: değer' bekleniyordu
+=> control line {}: expected 'Key: value'
+control: '{}' alanı zorunlu
+=> control: field '{}' is required
+geçersiz paket adı '{}' (küçük harf, rakam, + . - ; en az 2 karakter)
+=> invalid package name '{}' (lowercase letters, digits, + . - ; at least 2 characters)
+geçersiz sürüm '{}' (rakamla başlamalı)
+=> invalid version '{}' (must start with a digit)
+geçersiz mimari '{}'
+=> invalid architecture '{}'
+
+# ---- ops ----
+bozuk manifest satırı
+=> malformed manifest line
+bozuk manifest türü
+=> malformed manifest entry type
+güvensiz yol: {}
+=> unsafe path: {}
+arşivde güvensiz yol: {}
+=> unsafe path in archive: {}
+dosya adında satır sonu/sekme olamaz: {}
+=> file names cannot contain newlines or tabs: {}
+desteklenmeyen dosya türü (hardlink/aygıt/fifo): {}
+=> unsupported file type (hardlink/device/fifo): {}
+'control' bölümü yok
+=> 'control' section is missing
+'data' bölümü yok
+=> 'data' section is missing
+'manifest' bölümü yok
+=> 'manifest' section is missing
+manifest, data içeriğiyle uyuşmuyor (paket bozuk)
+=> manifest does not match the data contents (corrupt package)
+data yok
+=> no data
+{} zaten var
+=> {} already exists
+✔ iskelet hazır: {}
+=> ✔ skeleton ready: {}
+JPS/control ve JPS/* betiklerini düzenle, dosyaları root/ altına koy.
+=> Edit JPS/control and the JPS/* scripts, and put your files under root/.
+Sonra: jps build {}
+=> Then: jps build {}
+{}/JPS/control okunamadı
+=> could not read {}/JPS/control
+{}/root dizini yok
+=> {}/root directory is missing
+Paket       : {}
+=> Package     : {}
+Sürüm       : {}
+=> Version     : {}
+Mimari      : {}
+=> Arch        : {}
+Bakımcı     : {}
+=> Maintainer  : {}
+Bağımlılık  : {}
+=> Depends     : {}
+Açıklama    : {}
+=> Description : {}
+Bölümler:
+=> Sections:
+dizin  {}
+=> dir    {}
+bağ    {}
+=> link   {}
+dosya  {}
+=> file   {}
+✔ {} {} — {} bölüm, {} girdi, tüm sağlama toplamları doğru
+=> ✔ {} {} — {} sections, {} entries, all checksums valid
+✔ çıkarıldı: {}
+=> ✔ extracted: {}
+mimari uyuşmuyor: paket '{}', sistem '{}' (--force ile geç)
+=> architecture mismatch: package '{}', system '{}' (override with --force)
+hedef kök oluşturulamadı: {}
+=> could not create the target root: {}
+{} yazılamadı (root yetkisi gerekebilir: sudo jps ...)
+=> could not write {} (root privileges may be required: sudo jps ...)
+eksik bağımlılıklar: {}
+=> missing dependencies: {}
+çakışma: /{} dosyası '{}' paketine ait (--force ile geç)
+=> conflict: /{} belongs to package '{}' (override with --force)
+{} dosya sistemde zaten var (jps'e ait değil) veya ayarı değiştirilmiş: dokunulmadı
+=> {} files already exist on the system (not owned by jps) or have modified settings: left untouched
+ipucu: paketin tüm dosyaları sistemde mevcut (apt ile kurulu olabilir)
+=> hint: all files of this package already exist on the system (it may be installed via apt)
+{} {} ({}) kuruluyor...
+=> installing {} {} ({})...
+✔ {} {} kuruldu
+=> ✔ {} {} installed
+{} başlatılamadı
+=> could not start {}
+{} başarısız oldu ({})
+=> {} failed ({})
+betik utf-8 değil
+=> script is not utf-8
+uyarı: silinemedi {}: {}
+=> warning: could not remove {}: {}
+geçersiz paket adı: {}
+=> invalid package name: {}
+'{}' kurulu değil
+=> '{}' is not installed
+'{}' şu paketler tarafından gerekiyor: {} (--force ile geç)
+=> '{}' is required by these packages: {} (override with --force)
+{} {} kaldırılıyor...
+=> removing {} {}...
+✔ {} kaldırıldı
+=> ✔ {} removed
+Kurulu paket yok.
+=> No packages installed.
+
+# ---- extra: simge, masaüstü, imza ----
+simge 4 MB'tan büyük olamaz
+=> icon cannot be larger than 4 MB
+geçerli bir PNG değil
+=> not a valid PNG
+uyarı: paket değişti, eski imza kaldırıldı. Yeniden imzala: jps sign {}
+=> warning: the package changed, the old signature was removed. Sign it again: jps sign {}
+{} yazılamadı (--system için sudo gerekir)
+=> could not write {} (sudo is required for --system)
+✔ masaüstü entegrasyonu kuruldu ({})
+=> ✔ desktop integration installed ({})
+Dosya yöneticisini yeniden başlat: nautilus -q  (veya oturumu kapat/aç)
+=> Restart your file manager: nautilus -q  (or log out and back in)
+✔ masaüstü entegrasyonu kaldırıldı
+=> ✔ desktop integration removed
+Kurulsun mu? (sudo gerekir) [e/H]
+=> Install it? (sudo required) [y/N]
+kurulum başarısız
+=> installation failed
+Kapatmak için Enter...
+=> Press Enter to close...
+{} zaten var; üzerine yazmıyorum
+=> {} already exists; not overwriting it
+✔ anahtar çifti üretildi
+=> ✔ key pair generated
+gizli anahtar : {}  (kimseyle paylaşma!)
+=> private key   : {}  (never share it!)
+genel anahtar : {}
+=> public key    : {}
+parmak izi    : {}
+=> fingerprint   : {}
+anahtar okunamadı: {} (önce: jps keygen)
+=> could not read the key: {} (run 'jps keygen' first)
+gizli anahtar 32 bayt olmalı
+=> the private key must be 32 bytes
+✔ imzalandı: {} (parmak izi {})
+=> ✔ signed: {} (fingerprint {})
+geçersiz hex
+=> invalid hex
+HOME tanımlı değil
+=> HOME is not set
+imza bölümü bozuk
+=> signature section is corrupt
+genel anahtar bozuk
+=> public key is corrupt
+imza bozuk
+=> signature is corrupt
+geçersiz genel anahtar
+=> invalid public key
+İMZA GEÇERSİZ: paket imzalandıktan sonra değiştirilmiş
+=> INVALID SIGNATURE: the package was modified after signing
+İmza        : yok (imzasız paket)
+=> Signature   : none (unsigned package)
+İmza        : ✘ {}
+=> Signature   : ✘ {}
+İmza        : ✔ geçerli ve GÜVENİLİR ({})
+=> Signature   : ✔ valid and TRUSTED ({})
+İmza        : ✔ geçerli ama anahtar güvenilir listede değil ({})
+=> Signature   : ✔ valid, but the key is not in the trusted list ({})
+paket imzasız (--require-trusted)
+=> package is unsigned (--require-trusted)
+uyarı: paket imzasız
+=> warning: package is unsigned
+✔ güvenilir imza ({})
+=> ✔ trusted signature ({})
+imza geçerli ama anahtar ({}) güvenilir değil; önce: jps trust <dosya>
+=> signature is valid but the key ({}) is not trusted; first run: jps trust <file>
+uyarı: imza geçerli ama anahtar ({}) güvenilir listede değil
+=> warning: signature is valid but the key ({}) is not in the trusted list
+pakette imza yok
+=> the package has no signature
+genel anahtar 32 bayt (64 hex) olmalı
+=> the public key must be 32 bytes (64 hex)
+{} yazılamadı
+=> could not write {}
+✔ güvenilir yapıldı: {} → {}
+=> ✔ trusted: {} → {}
+
+# ---- repo ----
+curl veya wget gerekli (bu derleme yerleşik indiriciyi içermiyor)
+=> curl or wget is required (this build has no built-in downloader)
+desteklenmeyen adres: {}
+=> unsupported address: {}
+indirilemedi: {} (HTTP {})
+=> download failed: {} (HTTP {})
+indirilemedi: {}: {}
+=> download failed: {}: {}
+indirilemedi: {}
+=> download failed: {}
+indirme komutu başlatılamadı
+=> could not start the download command
+✔ dizin imzası geçerli ({})
+=> ✔ index signature valid ({})
+uyarı: dizin imzası geçerli ama anahtar ({}) güvenilir listede değil
+=> warning: index signature is valid but the key ({}) is not in the trusted list
+dizin imzası GEÇERSİZ (dizin değiştirilmiş olabilir)
+=> index signature INVALID (the index may have been tampered with)
+dizin imzası bozuk
+=> index signature is corrupt
+dizin imzası yok ama bu deponun anahtarı güvenilir: imzasız dizin kabul edilmez (depo sahibi: jps sign-file index)
+=> the index has no signature but this repository's key is trusted: unsigned indexes are rejected (repository owner: jps sign-file index)
+uyarı: dizin imzasız (anahtar güvenilir değil)
+=> warning: index is unsigned (key is not trusted)
+{} yazılamadı (sudo gerekir)
+=> could not write {} (sudo is required)
+Depo [{}]: {}
+=> Repository [{}]: {}
+✔ {}: {} paket ({})
+=> ✔ {}: {} packages ({})
+✘ {}: {}
+=> ✘ {}: {}
+{} depo güncellenemedi (başarılı olanlar kaydedildi)
+=> {} repositories could not be updated (the successful ones were saved)
+önce: sudo jps update
+=> run first: sudo jps update
+✔ indirme önbelleği temizlendi
+=> ✔ download cache cleaned
+geçersiz depo adı: {} (küçük harf, rakam, - . +)
+=> invalid repository name: {} (lowercase letters, digits, - . +)
+geçersiz adres (https://... olmalı): {}
+=> invalid address (must be https://...): {}
+'{}' zaten tanımlı (önce: jps repo remove {})
+=> '{}' is already defined (first run: jps repo remove {})
+depo anahtarı (signing.pub) indirilemedi
+=> could not download the repository key (signing.pub)
+signing.pub geçerli bir Ed25519 anahtarı değil
+=> signing.pub is not a valid Ed25519 key
+Depo     : {}
+=> Repository: {}
+Adres    : {}
+=> Address   : {}
+Anahtar  : {}
+=> Key       : {}
+UYARI    : şifresiz bağlantı (http)
+=> WARNING  : unencrypted connection (http)
+Bu anahtarı güvenilir yapmak, depo sahibine sistemine kök yetkisiyle çalışan paket kurma izni vermektir.
+=> Trusting this key lets the repository owner install packages, including root-run scripts, on your system.
+Parmak izini depo sahibinden başka bir kanaldan doğrula.
+=> Verify the fingerprint with the repository owner through another channel.
+Eklensin mi? [e/H]
+=> Add it? [y/N]
+İptal edildi.
+=> Cancelled.
+✔ depo eklendi. Şimdi: sudo jps update
+=> ✔ repository added. Now run: sudo jps update
+anahtar: {}   paket: {}
+=> key: {}   packages: {}
+Öncelik yukarıdan aşağıya: aynı adlı pakette ilk depo kazanır.
+=> Priority is top to bottom: for a package with the same name, the first repository wins.
+varsayılan depo kaldırılamaz
+=> the default repository cannot be removed
+böyle bir depo yok: {}
+=> no such repository: {}
+✔ depo kaldırıldı: {}
+=> ✔ repository removed: {}
+Anahtarı hâlâ güvenilir listede: {}
+=> The key is still in the trusted list: {}
+artık gerekmiyorsa: sudo jps untrust {}
+=> if you no longer need it: sudo jps untrust {}
+paket dizini yok: önce 'sudo jps update' çalıştır
+=> package index not found: run 'sudo jps update' first
+Eşleşen paket yok.
+=> No matching packages.
+depoda yok: {}
+=> not found in the repository: {}
+Boyut       : {} bayt
+=> Size        : {} bytes
+Depo        : {}
+=> Repository  : {}
+Dosya       : {}
+=> File        : {}
+SHA-256     : {}
+=> SHA-256     : {}
+Kurulu      : {}
+=> Installed   : {}
+Kurulu      : hayır
+=> Installed   : no
+Tutuluyor   : evet (jps unhold {})
+=> Held        : yes (jps unhold {})
+{} tutuluyor ({}); yükseltme atlandı (jps unhold {})
+=> {} is held ({}); upgrade skipped (jps unhold {})
+{} zaten en yeni sürümde ({})
+=> {} is already at the latest version ({})
+paket bulunamadı: {} (depo dizini güncel mi? sudo jps update)
+=> package not found: {} (is the index up to date? sudo jps update)
+control yok
+=> no control section
+Kurulacak / yükseltilecek paketler:
+=> Packages to install / upgrade:
+İndirilecek: {} KB
+=> Download size: {} KB
+Devam edilsin mi? [E/h]
+=> Proceed? [Y/n]
+geçersiz dosya adı
+=> invalid file name
+{}: indirilen dosya dizindeki sağlama toplamıyla uyuşmuyor
+=> {}: the downloaded file does not match the checksum in the index
+{}: paket içeriği dizin kaydıyla uyuşmuyor
+=> {}: package contents do not match the index entry
+Her şey güncel.
+=> Everything is up to date.
+
+# ---- self-update, sigfile ----
+Mevcut sürüm: {} — depo: {}
+=> Current version: {} — repository: {}
+{} yazılamadı (sudo jps self-update dene)
+=> could not write {} (try: sudo jps self-update)
+sha256sums içinde {} yok
+=> {} not found in sha256sums
+{}: sağlama toplamı uyuşmuyor, güncelleme iptal edildi
+=> {}: checksum mismatch, update cancelled
+imza dosyası indirilemedi (depo imzalı ikili sunmuyor)
+=> could not download the signature file (the repository serves no signed binary)
+güvenilir anahtar yok: önce 'sudo jps trust-repo' (veya jps trust <anahtar>)
+=> no trusted key: run 'sudo jps trust-repo' first (or jps trust <key>)
+✔ ikili imzası geçerli ({})
+=> ✔ binary signature valid ({})
+İKİLİ İMZASI GEÇERSİZ: güncelleme iptal edildi
+=> INVALID BINARY SIGNATURE: update cancelled
+yeni ikili çalıştırılamadı (mimari uyuşmuyor olabilir)
+=> could not run the new binary (the architecture may not match)
+yeni ikili --version çalıştıramadı
+=> the new binary failed to run --version
+sürüm okunamadı
+=> could not read the version
+✔ jps zaten güncel ({})
+=> ✔ jps is already up to date ({})
+✔ jps {} → {}
+=> ✔ jps {} → {}
+ikili dizini bulunamadı
+=> could not find the binary's directory
+imza okunamadı: {}
+=> could not read the signature: {}
+geçersiz --pubkey (64 hex karakter olmalı)
+=> invalid --pubkey (must be 64 hex characters)
+güvenilir anahtar yok (jps trust ... veya --pubkey)
+=> no trusted key (use jps trust ... or --pubkey)
+✔ imza geçerli ({})
+=> ✔ signature valid ({})
+İMZA GEÇERSİZ: {}
+=> INVALID SIGNATURE: {}
+parmak izi 16 hex karakter olmalı
+=> the fingerprint must be 16 hex characters
+silinemedi: {} (sudo gerekir)
+=> could not remove: {} (sudo is required)
+✔ kaldırıldı: {}
+=> ✔ removed: {}
+bu parmak izi güvenilir listede yok: {}
+=> this fingerprint is not in the trusted list: {}
+
+# ---- sys, tools ----
+bu paket sistemde şu paketleri bekliyor: {}\n  kur: sudo apt install {}   (veya --force)
+=> this package expects these packages on the system: {}\n  install: sudo apt install {}   (or --force)
+uyarı: sistem paketleri eksik: {} (--force ile devam ediliyor)
+=> warning: system packages are missing: {} (continuing because of --force)
+sysusers satır {}: bozuk: {}
+=> sysusers line {}: malformed: {}
+{} başlatılamadı (shadow-utils kurulu mu?)
+=> could not start {} (is shadow-utils installed?)
+{} başarısız oldu: {}
+=> {} failed: {}
+» sysusers atlandı (sandbox/--no-scripts)
+=> » sysusers skipped (sandbox/--no-scripts)
+» grup oluşturuldu: {}
+=> » group created: {}
+» kullanıcı oluşturuldu: {}
+=> » user created: {}
+services satır {}: geçersiz birim adı: {}
+=> services line {}: invalid unit name: {}
+services satır {}: bilinmeyen bayrak: {}
+=> services line {}: unknown flag: {}
+» servisler atlandı (sandbox/--no-scripts)
+=> » services skipped (sandbox/--no-scripts)
+uyarı: systemd çalışmıyor; servisler etkinleştirilmedi
+=> warning: systemd is not running; services were not enabled
+» etkinleştir: {}
+=> » enable: {}
+uyarı: enable başarısız: {}
+=> warning: enable failed: {}
+» başlat: {}
+=> » start: {}
+uyarı: start başarısız: {}
+=> warning: start failed: {}
+» durdur: {}
+=> » stop: {}
+not: sistem kullanıcıları silinmedi: {} (gerekirse: sudo userdel <ad>)
+=> note: system users were not removed: {} (if needed: sudo userdel <name>)
+bu dosya hiçbir jps paketine ait değil: {}
+=> this file does not belong to any jps package: {}
+geçersiz yol
+=> invalid path
+EKSİK      {}: /{}
+=> MISSING    {}: /{}
+AYARLI     {}: /{} (kullanıcı değiştirmiş, sorun sayılmaz)
+=> MODIFIED   {}: /{} (changed by the user, not counted as a problem)
+DEĞİŞMİŞ   {}: /{}
+=> CHANGED    {}: /{}
+{} dosya sorunlu ({} paket, {} dosya denetlendi)
+=> {} files have problems ({} packages, {} files checked)
+✔ {} paket, {} dosya: hepsi sağlam
+=> ✔ {} packages, {} files: all intact
+Kaldırılacak gereksiz paket yok.
+=> No unneeded packages to remove.
+Artık gerekmeyen paketler:
+=> Packages that are no longer needed:
+Kaldırılsın mı? [E/h]
+=> Remove them? [Y/n]
+Tutulan paket yok.
+=> No held packages.
+✔ {} mevcut sürümde tutuluyor (jps upgrade dokunmaz)
+=> ✔ {} is held at its current version (jps upgrade will not touch it)
+✔ {} artık tutulmuyor
+=> ✔ {} is no longer held
+{} zaten tutulmuyordu
+=> {} was not held
+
+# ---- grafik pencere (zenity) ----
+Jubatus Forge — Paket Kur
+=> Jubatus Forge — Install Package
+Kur
+=> Install
+İptal
+=> Cancel
+Kuruluyor, lütfen bekleyin...
+=> Installing, please wait...
+Kurulum iptal edildi veya yetki verilmedi.
+=> Installation was cancelled or permission was denied.
+pkexec başlatılamadı: {}
+=> could not start pkexec: {}
+⚠ İmzasız paket — yalnızca kaynağına güveniyorsan kur
+=> ⚠ Unsigned package — install it only if you trust its source
+✔ Güvenilir imza ({})
+=> ✔ Trusted signature ({})
+⚠ İmza geçerli, ancak anahtar güvenilir listede değil ({})
+=> ⚠ Signature is valid, but the key is not in the trusted list ({})
+
+# ---- alt dize değiştirmeleri ----
+~~ \s[kurulu]
+=> \s[installed]
+~~ \sbayt\s\ssha256:
+=> \sbytes\ssha256:
+~~ (dosya:\s
+=> (file:\s
+~~ \s(güvenilir)
+=> \s(trusted)
+~~ GÜVENİLİR DEĞİL
+=> NOT TRUSTED
+~~ bilinmiyor
+=> unknown
+~~ henüz yok (sudo jps update)
+=> none yet (sudo jps update)
+~~ Geçersiz veya bozuk .jps dosyası
+=> Invalid or corrupt .jps file
+~~ Paket bilgisi okunamadı
+=> Could not read the package information
+~~ Kurulum engellendi
+=> Installation blocked
+~~ Kurulum başarısız
+=> Installation failed
+~~ \skuruldu</b>
+=> \sinstalled</b>
+~~ Kurulum betikleri yönetici yetkisiyle çalışır.
+=> Installation scripts run with administrator privileges.
+~~ Eksik bağımlılıklar:
+=> Missing dependencies:
+~~ (depodan kurulacak)
+=> (will be installed from the repository)
+~~ Kurulu sürüm:
+=> Installed version:
+~~ Mimari:
+=> Architecture:
+~~ Bakımcı:
+=> Maintainer:
+~~ İçerik:
+=> Contents:
+~~ girdi,
+=> entries,

@@ -1,3 +1,21 @@
+// Çok dillilik: tüm print makroları biçimlendirilmiş metni sistem diline çevirir (bkz. i18n.rs).
+// Bu makrolar 'mod' bildirimlerinden ÖNCE tanımlanmalıdır.
+macro_rules! println {
+    () => { ::std::println!() };
+    ($($arg:tt)*) => { ::std::println!("{}", $crate::i18n::tr(&::std::format!($($arg)*))) };
+}
+macro_rules! eprintln {
+    () => { ::std::eprintln!() };
+    ($($arg:tt)*) => { ::std::eprintln!("{}", $crate::i18n::tr(&::std::format!($($arg)*))) };
+}
+macro_rules! print {
+    ($($arg:tt)*) => { ::std::print!("{}", $crate::i18n::tr(&::std::format!($($arg)*))) };
+}
+macro_rules! eprint {
+    ($($arg:tt)*) => { ::std::eprint!("{}", $crate::i18n::tr(&::std::format!($($arg)*))) };
+}
+
+mod i18n;
 mod extra;
 mod format;
 mod gui;
@@ -243,7 +261,10 @@ enum Cmd {
 }
 
 fn run() -> Result<()> {
-    match Cli::parse().cmd {
+    use clap::{CommandFactory, FromArgMatches};
+    let matches = i18n::localize(Cli::command()).get_matches();
+    let cli = Cli::from_arg_matches(&matches).unwrap_or_else(|e| e.exit());
+    match cli.cmd {
         Cmd::Init { dir } => {
             ops::init(&dir)?;
             extra::write_default_icon(&dir)

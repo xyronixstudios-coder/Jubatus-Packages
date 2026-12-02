@@ -29,7 +29,7 @@ fn have_display() -> bool {
 fn msg(kind: &str, text: &str) {
     let _ = Command::new("zenity")
         .arg(kind)
-        .args(["--title", "Jubatus Forge", "--width", "480", "--text", text])
+        .args(["--title", "Jubatus Forge", "--width", "480", "--text", crate::i18n::ts(text)])
         .status();
 }
 
@@ -144,15 +144,15 @@ fn gui(file: &Path) -> Result<()> {
         .args([
             "--question",
             "--title",
-            "Jubatus Forge — Paket Kur",
+            crate::i18n::ts("Jubatus Forge — Paket Kur"),
             "--width",
             "480",
             "--ok-label",
-            "Kur",
+            crate::i18n::ts("Kur"),
             "--cancel-label",
-            "İptal",
+            crate::i18n::ts("İptal"),
             "--text",
-            text.as_str(),
+            crate::i18n::ts(text.as_str()),
         ])
         .status()
         .map(|s| s.success())
@@ -173,7 +173,7 @@ fn gui(file: &Path) -> Result<()> {
             "--title",
             "Jubatus Forge",
             "--text",
-            "Kuruluyor, lütfen bekleyin...",
+            crate::i18n::ts("Kuruluyor, lütfen bekleyin..."),
             "--width",
             "380",
         ])

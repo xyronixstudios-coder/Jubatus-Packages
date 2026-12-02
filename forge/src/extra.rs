@@ -153,7 +153,7 @@ pub fn desktop_install(system: bool) -> Result<()> {
     fs::write(
         apps.join("jubatus-forge.desktop"),
         format!(
-            "[Desktop Entry]\nType=Application\nName=Jubatus Forge\nComment=.jps paketini incele ve kur\nExec=\"{exe_s}\" open %f\nIcon={ICON_NAME}\nTerminal=false\nNoDisplay=true\nMimeType=application/x-jps;\nCategories=System;PackageManager;\n"
+            "[Desktop Entry]\nType=Application\nName=Jubatus Forge\nComment=Inspect and install a .jps package\nComment[tr]=.jps paketini incele ve kur\nExec=\"{exe_s}\" open %f\nIcon={ICON_NAME}\nTerminal=false\nNoDisplay=true\nMimeType=application/x-jps;\nCategories=System;PackageManager;\n"
         ),
     )?;
 
