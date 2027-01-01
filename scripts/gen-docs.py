@@ -13,7 +13,8 @@ DEFAULT_INDEX = "https://raw.githubusercontent.com/xyronixstudios-coder/Jubatus-
 START, END = "<!-- PACKAGES:START -->", "<!-- PACKAGES:END -->"
 ORDER = ["Jubatus tools", "C tools", "GNU tools", "Rust tools", "Go tools", "Fonts (Nerd Fonts)",
          "Zsh plugins and themes", "Tmux plugins", "Vim plugins", "Neovim plugins",
-         "Shell and developer scripts", "Other"]
+         "Shell and developer scripts", "Fish plugins", "Bash plugins", "Terminal and desktop themes",
+         "Developer scripts and tools", "Other"]
 
 
 def p(*a):
@@ -106,6 +107,7 @@ def main():
     ap.add_argument("--md", default=p("PACKAGES.md"))
     ap.add_argument("--readme", default=p("README.md"))
     ap.add_argument("--no-readme", action="store_true")
+    ap.add_argument("--categories", default=None)
     a = ap.parse_args()
 
     pk = {}
@@ -127,6 +129,16 @@ def main():
     n64 = sum(1 for e in pk.values() if e["arch"] & {"amd64", "all"})
     n32 = sum(1 for e in pk.values() if e["arch"] & {"i386", "all"})
     cat = build_categories()
+    if a.categories is None and a.index.startswith("http"):
+        a.categories = a.index.rsplit("/", 1)[0] + "/categories.tsv"
+    if a.categories:
+        try:
+            for l in read_index(a.categories).splitlines():
+                f = l.split("\t")
+                if len(f) == 2:
+                    cat[f[0]] = f[1]
+        except Exception as e:
+            print("uyarı: kategori dosyası okunamadı:", e)
     groups = {}
     for name, e in pk.items():
         groups.setdefault(category(cat, name), []).append(name)
@@ -134,7 +146,9 @@ def main():
     md = ["# Package list", "",
           f"**{n64}** packages for amd64, **{n32}** for i386 ({len(pk)} unique names; "
           "architecture-independent packages count for both).", "",
-          "Install any of them with `sudo jps install <name>`.", ""]
+          "Install any of them with `sudo jps install <name>`.", "",
+          "Every listed package passed the release checks: valid signature, intact contents, correct CPU "
+          "architecture, statically linked binaries that start, no file conflicts with other packages.", ""]
     for c in ORDER:
         names = sorted(groups.get(c, []))
         if not names:
@@ -152,7 +166,7 @@ def main():
     if a.no_readme:
         return
     block = [START,
-             f"**{n64} packages for amd64, {n32} for i386.** Versions and descriptions: [PACKAGES.md](PACKAGES.md).", ""]
+             f"**{n64} packages for amd64, {n32} for i386.** Versions and descriptions: [PACKAGES.md](PACKAGES.md). Every listed package passed the release checks (signature, contents, CPU architecture, static linking, start-up, no file conflicts).", ""]
     for c in ORDER:
         names = sorted(groups.get(c, []))
         if names:

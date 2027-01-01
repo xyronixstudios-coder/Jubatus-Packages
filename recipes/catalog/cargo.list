@@ -13,3 +13,10 @@ cargo-binstall cargo-generate cargo-release cargo-show-asm cargo-update sccache 
 numbat-cli xcp repgrep nomino wiki-tui gex lazyjj jj-cli gitu git-branchless mdbook-mermaid mdbook-toc binsider
 oxker rustscan erdtree dirstat-rs presenterm hwatch viddy mprocs sheldon atuin vivid bunyan tailspin
 angle-grinder=ag pdu=parallel-disk-usage cpc uutils=coreutils uu-diffutils=diffutils lemmeknow
+yazi-fm yazi-cli nu mise typst-cli heh diskus amber rargs rust-parallel jql loc git-interactive-rebase-tool git-trim
+gitnr grm=git-repo-manager gfold release-plz committed cargo-hack cargo-msrv cargo-modules cargo-mutants cargo-insta
+cargo-chef cargo-about cargo-zigbuild cargo-fuzz cargo-llvm-lines cargo-sweep cargo-cache cargo-clone cargo-vet
+cargo-readme cargo-deadlinks cargo-diet cargo-spellcheck wasmtime-cli wasm-tools twiggy basic-http-server
+simple-http-server dufs sfz systeroid speedtest-rs resvg dijo rink eva kibi ox zee teehee fortune-kind tte as-tree
+jnv rbw mdbook-admonish mdbook-katex mdbook-plantuml mdbook-epub licensor bkt topiary-cli tera-cli rsclock drill
+teip rav1e cavif lutgen czkawka_cli dupe-krill bluetui impala rustic-rs

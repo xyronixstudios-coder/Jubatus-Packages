@@ -448,6 +448,130 @@ if has_phase snap; then
   done < <(grep -v '^[[:space:]]*#' "$ROOT/recipes/catalog/snap.list")
 fi
 
+# ───────────── 7) eklentiler, temalar ve betik koleksiyonları (plugins.list; mimariden bağımsız) ─────────────
+plugin_name() {     # tür sahip/depo -> paket adı
+  local k=$1 o=${2%%/*} b=${2##*/}
+  o=$(printf '%s' "$o" | tr 'A-Z' 'a-z' | tr '_.' '-')
+  b=$(printf '%s' "$b" | tr 'A-Z' 'a-z' | tr '_.' '-')
+  case "$k" in
+    vim|nvim|tmux|zsh|fish|bash)
+      b=${b%-"$k"}
+      case "$b" in "$k"-*) ;; *) b="$k-$b" ;; esac ;;
+    zshtheme) case "$b" in zsh-*) ;; *) b="zsh-$b" ;; esac ;;
+    theme) case "$b" in "$o"-*) ;; *) b="$o-$b" ;; esac ;;
+  esac
+  printf '%s' "$b"
+}
+
+plugin_dest() {
+  case "$1" in
+    vim) echo "share/vim/vimfiles/pack/jps/start" ;;
+    nvim) echo "share/nvim/site/pack/jps/start" ;;
+    zsh) echo "share/zsh/plugins" ;;
+    zshtheme) echo "share/zsh/themes" ;;
+    tmux) echo "share/tmux/plugins" ;;
+    fish) echo "share/fish/plugins" ;;
+    bash) echo "share/bash/plugins" ;;
+    theme) echo "share/jps/themes" ;;
+    *) echo "share/jps/tools" ;;
+  esac
+}
+
+plugin_cat() {
+  case "$1" in
+    vim) echo "Vim plugins" ;;
+    nvim) echo "Neovim plugins" ;;
+    zsh|zshtheme) echo "Zsh plugins and themes" ;;
+    tmux) echo "Tmux plugins" ;;
+    fish) echo "Fish plugins" ;;
+    bash) echo "Bash plugins" ;;
+    theme) echo "Terminal and desktop themes" ;;
+    *) echo "Developer scripts and tools" ;;
+  esac
+}
+
+plugin_usage() {    # tür ad -> kullanım notu
+  case "$1" in
+    nvim) echo "Neovim loads this plugin automatically at start-up (pack/jps/start). Restart nvim." ;;
+    vim) echo "Add to your vimrc:  set packpath^=$PREFIX/share/vim/vimfiles   (then restart Vim)" ;;
+    zsh) echo "Add to ~/.zshrc:  source $PREFIX/share/zsh/plugins/$2/<plugin>.plugin.zsh   (see the directory for the exact file)" ;;
+    zshtheme) echo "Theme files are in $PREFIX/share/zsh/themes/$2" ;;
+    tmux) echo "Add to ~/.tmux.conf:  run-shell $PREFIX/share/tmux/plugins/$2/<plugin>.tmux   (see the directory for the exact file)" ;;
+    fish) echo "Files are in $PREFIX/share/fish/plugins/$2; link its functions/, conf.d/ and completions/ into ~/.config/fish" ;;
+    bash) echo "Source the scripts in $PREFIX/share/bash/plugins/$2 from ~/.bashrc" ;;
+    theme) echo "Theme files are in $PREFIX/share/jps/themes/$2; see the directory for your application's format." ;;
+    *) echo "Files are in $PREFIX/share/jps/tools/$2" ;;
+  esac
+}
+
+plugin_desc() {     # tür depo -> açıklama (GitHub açıklaması; yoksa genel)
+  local d="" k
+  case "$1" in
+    vim) k="Vim plugin" ;; nvim) k="Neovim plugin" ;; zsh) k="Zsh plugin" ;; zshtheme) k="Zsh theme" ;;
+    tmux) k="Tmux plugin" ;; fish) k="Fish plugin" ;; bash) k="Bash plugin" ;; theme) k="Theme" ;;
+    *) k="Script collection" ;;
+  esac
+  if [ -n "${GH_TOKEN:-}" ]; then
+    d=$(curl -fsS --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+        "https://api.github.com/repos/$2" 2>/dev/null | jq -r '.description // empty' 2>/dev/null \
+        | tr -d '\r\t' | head -n1 | cut -c1-120 || true)
+  fi
+  if [ -n "$d" ]; then printf '%s: %s' "$k" "$d"; else printf '%s: %s' "$k" "$2"; fi
+}
+
+run_plugin() {      # ad depo hedef-dizin tür
+  (
+    set -euo pipefail
+    exec > "$OUT/_logs/$1.log" 2>&1
+    f="$DL/plg-$1.tar.gz"
+    if [ -n "${GH_TOKEN:-}" ]; then
+      curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 20 \
+        -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+        -o "$f" "https://api.github.com/repos/$2/tarball"
+    else
+      curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 20 -o "$f" "https://github.com/$2/archive/HEAD.tar.gz"
+    fi
+    got=$(sha256sum "$f" | cut -d' ' -f1)
+    T="$OUT/$1"; rm -rf "$T"
+    dest="$T/root$PREFIX/$3/$1"
+    mkdir -p "$T/JPS" "$dest"
+    tar -xzf "$f" -C "$dest" --strip-components=1
+    rm -rf "$dest/.git" "$dest/.github"
+    find "$dest" -type l -lname '/*' -delete
+    sz=$(du -sm "$dest" | cut -f1)
+    [ "$sz" -le 60 ] || { echo "anlık görüntü çok büyük (${sz} MB)"; exit 1; }
+    mkdir -p "$T/root$PREFIX/share/doc/jps"
+    plugin_usage "$4" "$1" > "$T/root$PREFIX/share/doc/jps/$1.txt"
+    nonempty "$T/root" || { echo "paket boş"; exit 1; }
+    write_control "$1" "0.0.$(date -u +%Y%m%d)" "" "$(plugin_desc "$4" "$2")" "https://github.com/$2" "$got"
+  )
+}
+
+if has_phase plugins; then
+  echo "== Forge ($ARCH): eklentiler ve temalar =="
+  kind=""; i=0
+  while IFS= read -r line; do
+    line=${line%%#*}
+    read -r -a parts <<< "$line"
+    [ "${#parts[@]}" -gt 0 ] || continue
+    case "${parts[0]}" in
+      \[*\]) kind=${parts[0]#\[}; kind=${kind%\]}; continue ;;
+    esac
+    for tok in "${parts[@]}"; do
+      i=$((i+1))
+      if [[ "$tok" == *=* ]]; then name=${tok%%=*}; repo=${tok#*=}; else repo=$tok; name=$(plugin_name "$kind" "$repo"); fi
+      want "$name" || continue
+      mine "$i" || continue
+      valid_pkg "$name" || { say_skip "$name" "geçersiz paket adı ($repo)"; continue; }
+      if out_of_time; then say_skip "$name" "zaman bütçesi doldu"; continue; fi
+      echo "→ $name ($repo, $kind)"
+      run_plugin "$name" "$repo" "$(plugin_dest "$kind")" "$kind" </dev/null; rc=$?
+      finish "$name" $rc
+      if [ $rc -eq 0 ]; then printf '%s\t%s\n' "$name" "$(plugin_cat "$kind")" >> "$OUT/categories.tsv"; fi
+    done
+  done < "$ROOT/recipes/catalog/plugins.list"
+fi
+
 # bağımlılığı derlenememiş paketleri ele (yayınlanan depo tutarlı kalsın)
 changed=1
 while [ "$changed" = 1 ]; do

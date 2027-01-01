@@ -155,9 +155,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Yazı tipleri ve eklentiler (mimariden bağımsız)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p trees
-          FORGE_ARCH=all FORGE_PHASES="fonts snap" \
+          FORGE_ARCH=all FORGE_PHASES="fonts snap plugins" \
             FORGE_WORK="$RUNNER_TEMP/forge-work" FORGE_DL="$RUNNER_TEMP/forge-dl" FORGE_SYSROOT="$RUNNER_TEMP/forge-sysroot" \
             bash scripts/forge/build-all.sh trees/all-s0
       - name: Arşivle
@@ -197,11 +199,16 @@ jobs:
           chmod +x bin/jps-64 bin/jps-32
           MAXTOTAL_MB=9000 REQUIRE_SIGN=1 JPS_ZSTD_LEVEL=15 JPS=bin/jps-64 BIN64=bin/jps-64 BIN32=bin/jps-32 \
             scripts/build-all.sh dist trees
+      - name: Doğrulama (yayınlanan her paket gerçekten kurulabilir olmalı)
+        run: |
+          bash scripts/verify-repo.sh dist bin/jps-64 bin/jps-32
+          echo "--- doğrulanmış sayılar:"; cat dist/STATS.txt
+          echo "--- elenen paketler (ilk 40):"; head -n 40 dist/verify-failed.txt || true
       - name: İndeksi Release adreslerine çevir
         run: |
           BASE="https://github.com/${{ github.repository }}/releases/download"
-          awk -F'\t' -v OFS='\t' -v b="$BASE" -v t64="pool-amd64-${{ github.run_id }}" -v t32="pool-i386-${{ github.run_id }}" \
-            '{ tag = ($3=="i386") ? t32 : t64; sub(/^pool\//, "", $6); $6 = b "/" tag "/" $6; print }' \
+          awk -F'\t' -v OFS='\t' -v b="$BASE" -v t64="pool-amd64-${{ github.run_id }}" -v t32="pool-i386-${{ github.run_id }}" -v tall="pool-all-${{ github.run_id }}" \
+            '$1 ~ /^jubatus-/ { print; next } { tag = ($3=="i386") ? t32 : (($3=="all") ? tall : t64); sub(/^pool\//, "", $6); $6 = b "/" tag "/" $6; print }' \
             dist/index > dist/index.tmp
           mv dist/index.tmp dist/index
           head -n 2 dist/index
@@ -231,12 +238,15 @@ jobs:
           (cd release && sha256sum *.deb *.tar.gz > SHA256SUMS)
           for f in release/*.deb release/*.tar.gz release/SHA256SUMS; do bin/jps-64 sign-file "$f"; done
           ls -la release
-          python3 scripts/gen-docs.py --index dist/index --md dist/PACKAGES.md --no-readme
+          cat trees/*/categories.tsv > dist/categories.tsv 2>/dev/null || true
+          python3 scripts/gen-docs.py --index dist/index --md dist/PACKAGES.md --no-readme --categories dist/categories.tsv
       - name: Paketleri Release'e yükle
         run: |
           REPO=${{ github.repository }}; RUN=${{ github.run_id }}
           gh release create "pool-amd64-$RUN" --repo "$REPO" --title "pool amd64 ($RUN)" --notes "otomatik üretim" \
-            dist/pool/*_amd64.jps dist/pool/*_all.jps
+            dist/pool/*_amd64.jps
+          gh release create "pool-all-$RUN" --repo "$REPO" --title "pool all ($RUN)" --notes "otomatik üretim" \
+            dist/pool/*_all.jps
           gh release create "pool-i386-$RUN" --repo "$REPO" --title "pool i386 ($RUN)" --notes "otomatik üretim" \
             dist/pool/*_i386.jps
       - name: Depoyu yayınla (repo dalı)
@@ -245,7 +255,9 @@ jobs:
           cat trees/amd64-s*/skipped.txt > dist/skipped-amd64.txt 2>/dev/null || true
           cat trees/i386-s*/skipped.txt trees/i386x-s*/skipped.txt > dist/skipped-i386.txt 2>/dev/null || true
           cat trees/all-s*/skipped.txt > dist/skipped-all.txt 2>/dev/null || true
+          mkdir -p keep && mv dist/pool/jubatus-*.jps keep/ 2>/dev/null || true
           rm -rf dist/pool
+          mkdir -p dist/pool && mv keep/* dist/pool/ 2>/dev/null || true
           (cd dist && sha256sum jps-64 jps-32 > sha256sums)
           cd dist
           git init -q -b repo
@@ -287,5 +299,5 @@ jobs:
         run: |
           cat dist/STATS.txt
           . dist/STATS.txt
-          [ "$amd64" -ge 330 ] || echo "::warning::amd64: $amd64 paket (hedef 330)"
-          [ "$i386" -ge 330 ] || echo "::warning::i386: $i386 paket (hedef 330)"
+          T=$((amd64 + i386)); echo "toplam (amd64 + i386, doğrulanmış): $T"
+          [ "$T" -ge 1585 ] || echo "::warning::toplam $T, hedef 1585; elenenler: repo dalında verify-failed.txt"

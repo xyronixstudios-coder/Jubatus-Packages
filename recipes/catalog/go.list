@@ -32,3 +32,23 @@ github.com/bufbuild/buf/cmd/buf google.golang.org/protobuf/cmd/protoc-gen-go git
 github.com/prometheus/node_exporter github.com/prometheus/blackbox_exporter
 github.com/google/gops github.com/google/yamlfmt/cmd/yamlfmt github.com/ankitpokhrel/jira-cli/cmd/jira
 github.com/gopasspw/gopass github.com/boyter/scc/v3
+github.com/ericchiang/pup github.com/darkhz/bluetuith github.com/rsteube/carapace-bin/cmd/carapace
+github.com/getsops/sops/v3/cmd/sops github.com/open-policy-agent/conftest github.com/zegl/kube-score/cmd/kube-score
+github.com/yannh/kubeconform/cmd/kubeconform github.com/int128/kubelogin sigs.k8s.io/krew/cmd/krew
+github.com/gcla/termshark/v2/cmd/termshark github.com/syncthing/syncthing/cmd/syncthing
+github.com/gilbertchen/duplicacy/duplicacy tailscale.com/cmd/tailscale tailscale.com/cmd/tailscaled
+github.com/juanfont/headscale/cmd/headscale github.com/caddyserver/xcaddy/cmd/xcaddy
+github.com/prometheus/alertmanager/cmd/alertmanager github.com/prometheus/alertmanager/cmd/amtool
+github.com/prometheus/pushgateway github.com/prometheus/mysqld_exporter github.com/oliver006/redis_exporter
+github.com/nginxinc/nginx-prometheus-exporter github.com/prometheus/statsd_exporter github.com/mgechev/revive
+github.com/kisielk/errcheck github.com/fatih/gomodifytags github.com/josharian/impl github.com/cweill/gotests/gotests
+go.uber.org/mock/mockgen github.com/swaggo/swag/cmd/swag github.com/vektra/mockery/v2
+github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen github.com/fullstorydev/grpcurl/cmd/grpcurl
+github.com/ktr0731/evans github.com/danielgtaylor/restish github.com/goreleaser/nfpm/v2/cmd/nfpm
+github.com/evilmartians/lefthook github.com/errata-ai/vale/v3/cmd/vale github.com/client9/misspell/cmd/misspell
+github.com/yoheimuta/protolint/cmd/protolint github.com/xo/usql github.com/amacneil/dbmate/v2
+github.com/rubenv/sql-migrate/sql-migrate github.com/joshmedeski/sesh/v2 github.com/charmbracelet/skate
+github.com/charmbracelet/pop github.com/charmbracelet/melt github.com/muesli/reflex github.com/x-motemen/gore/cmd/gore
+github.com/traefik/yaegi/cmd/yaegi github.com/goccy/go-yaml/cmd/ycat go.etcd.io/bbolt/cmd/bbolt
+github.com/kubecolor/kubecolor github.com/boz/kail/cmd/kail github.com/cloudflare/cfssl/cmd/cfssl
+github.com/cloudflare/cfssl/cmd/cfssljson github.com/zyedidia/eget

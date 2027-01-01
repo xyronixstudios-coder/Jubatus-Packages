@@ -1,0 +1,78 @@
+# [tür] başlığı altında: sahip/depo  veya  paketadı=sahip/depo (paket adı türetilir: tür-önekli, .nvim/.vim sonekleri atılır).
+# Her paket, deponun varsayılan dalının anlık görüntüsüdür (sürüm 0.0.YYYYMMDD) ve upstream lisans dosyasını içerir.
+[vim]
+justinmk/vim-sneak easymotion/vim-easymotion simnalamburt/vim-mundo junegunn/vim-peekaboo junegunn/vim-slash
+nathanaelkane/vim-indent-guides airblade/vim-rooter tpope/vim-obsession tpope/vim-dispatch tpope/vim-projectionist
+tpope/vim-rhubarb tpope/vim-speeddating tpope/vim-endwise tpope/vim-ragtag tpope/vim-jdaddy tpope/vim-scriptease
+tpope/vim-sleuth tpope/vim-tbone tpope/vim-rsi tpope/vim-characterize tpope/vim-dadbod tpope/vim-git tpope/vim-apathy
+SirVer/ultisnips honza/vim-snippets prabirshrestha/vim-lsp mattn/vim-lsp-settings prabirshrestha/asyncomplete.vim
+mhinz/vim-grepper brooth/far.vim dyng/ctrlsf.vim wincent/ferret ludovicchabant/vim-gutentags godlygeek/tabular
+Raimondi/delimitMate jiangmiao/auto-pairs alvan/vim-closetag mattn/emmet-vim ap/vim-css-color hail2u/vim-css3-syntax
+pangloss/vim-javascript leafgarland/typescript-vim MaxMEllon/vim-jsx-pretty elzr/vim-json stephpy/vim-yaml
+cespare/vim-toml hashivim/vim-terraform vim-python/python-syntax davidhalter/jedi-vim
+Vimjas/vim-python-pep8-indent vim-ruby/vim-ruby lervag/vimtex vimwiki/vimwiki sainnhe/everforest
+sainnhe/gruvbox-material sainnhe/sonokai sainnhe/edge joshdick/onedark.vim altercation/vim-colors-solarized
+tomasr/molokai nanotech/jellybeans.vim NLKNguyen/papercolor-theme junegunn/seoul256.vim jnurmine/Zenburn
+ayu-theme/ayu-vim kaicataldo/material.vim bluz71/vim-moonfly-colors bluz71/vim-nightfly-colors
+vim-nord=nordtheme/vim rakr/vim-one cocopon/iceberg.vim chriskempson/base16-vim lifepillar/vim-gruvbox8
+sonph/onehalf ryanoasis/vim-devicons mhartington/oceanic-next romainl/Apprentice w0ng/vim-hybrid
+[nvim]
+folke/flash.nvim folke/noice.nvim folke/todo-comments.nvim folke/lazydev.nvim folke/persistence.nvim
+folke/snacks.nvim folke/twilight.nvim folke/zen-mode.nvim folke/edgy.nvim folke/neodev.nvim
+nvim-tree/nvim-web-devicons lukas-reineke/indent-blankline.nvim rcarriga/nvim-notify rcarriga/nvim-dap-ui
+mfussenegger/nvim-dap nvim-neotest/neotest nvim-lua/popup.nvim ThePrimeagen/harpoon ggandor/leap.nvim
+kylechui/nvim-surround numToStr/Comment.nvim echasnovski/mini.nvim nvimdev/lspsaga.nvim williamboman/mason.nvim
+williamboman/mason-lspconfig.nvim nvimtools/none-ls.nvim mrcjkb/rustaceanvim saecki/crates.nvim
+nvim-treesitter/nvim-treesitter-textobjects nvim-treesitter/nvim-treesitter-context hrsh7th/cmp-nvim-lsp
+hrsh7th/cmp-buffer hrsh7th/cmp-path hrsh7th/cmp-cmdline hrsh7th/cmp-vsnip hrsh7th/vim-vsnip L3MON4D3/LuaSnip
+saadparwaiz1/cmp_luasnip rafamadriz/friendly-snippets kevinhwang91/nvim-ufo kevinhwang91/nvim-bqf
+kevinhwang91/promise-async stevearc/aerial.nvim stevearc/dressing.nvim nvim-pack/nvim-spectre j-hui/fidget.nvim
+nvim-illuminate=RRethy/vim-illuminate norcalli/nvim-colorizer.lua akinsho/bufferline.nvim
+nvim-telescope/telescope-ui-select.nvim nvim-telescope/telescope-file-browser.nvim ahmedkhalf/project.nvim
+goolord/alpha-nvim nvimdev/dashboard-nvim ray-x/go.nvim windwp/nvim-ts-autotag
+JoosepAlviste/nvim-ts-context-commentstring nvim-matchup=andymass/vim-matchup nvim-sandwich=machakann/vim-sandwich
+phaazon/hop.nvim kdheepak/lazygit.nvim nvim-neo-tree/neo-tree.nvim MunifTanjim/nui.nvim nvim-lua/lsp-status.nvim
+onsails/lspkind.nvim ray-x/lsp_signature.nvim SmiteshP/nvim-navic utilyre/barbecue.nvim EdenEast/nightfox.nvim
+rebelot/kanagawa.nvim projekt0n/github-nvim-theme navarasu/onedark.nvim ellisonleao/gruvbox.nvim
+nvim-rose-pine=rose-pine/neovim shaunsingh/nord.nvim marko-cerovac/material.nvim Mofiqul/dracula.nvim
+olimorris/onedarkpro.nvim nyoom-engineering/oxocarbon.nvim LazyVim/LazyVim nvim-lazyvim-starter=LazyVim/starter
+NvChad/NvChad AstroNvim/AstroNvim
+[zsh]
+zdharma-continuum/zinit zplug/zplug mattmc3/antidote zsh-users/antigen sorin-ionescu/prezto
+marlonrichert/zsh-autocomplete agkozak/agkozak-zsh-prompt djui/alias-tips unixorn/fzf-zsh-plugin lukechilds/zsh-nvm
+mroth/evalcache changyuheng/fz b4b4r07/enhancd ael-code/zsh-colored-man-pages hcgraf/zsh-sudo
+zdharma-continuum/history-search-multi-word jimhester/per-directory-history MichaelAquilina/zsh-auto-notify
+[zshtheme]
+eendroroy/alien geometry-zsh/geometry reobin/typewritten agnoster/agnoster-zsh-theme caiogondim/bullet-train.zsh
+halfo/lambda-mod-zsh-theme
+[tmux]
+tmux-plugins/tmux-logging tmux-plugins/tmux-battery tmux-plugins/tmux-cpu tmux-plugins/tmux-online-status
+tmux-plugins/tmux-urlview tmux-plugins/tmux-fpp tmux-plugins/tmux-sidebar tmux-plugins/tmux-example-plugin
+christoomey/vim-tmux-navigator jabirali/tmux-tilish samoshkin/tmux-plugin-sysstat schasse/tmux-jump wfxr/tmux-fzf-url
+[fish]
+jorgebucaran/fisher jorgebucaran/nvm.fish jorgebucaran/autopair.fish PatrickF1/fzf.fish IlanCosman/tide
+franciscolourenco/done jethrokuan/z fish-oh-my-fish=oh-my-fish/oh-my-fish gazorby/fish-abbreviation-tips
+nickeb96/puffer-fish edc/bass laughedelic/pisces
+[bash]
+rcaloras/bash-preexec cykerway/complete-alias scop/bash-completion bats-core/bats-support bats-core/bats-assert
+bats-core/bats-file riywo/anyenv jenv/jenv
+[theme]
+catppuccin/alacritty catppuccin/kitty catppuccin/wezterm catppuccin/bat catppuccin/btop catppuccin/fzf
+catppuccin/lazygit catppuccin/starship catppuccin/zsh-syntax-highlighting catppuccin/rofi catppuccin/waybar
+catppuccin/hyprland catppuccin/foot catppuccin/ghostty catppuccin/fish catppuccin/i3 catppuccin/sway
+catppuccin/polybar catppuccin/dunst catppuccin/mako catppuccin/helix catppuccin/zellij catppuccin/yazi
+catppuccin/k9s catppuccin/glow catppuccin/delta catppuccin/bottom catppuccin/cava catppuccin/mpv
+catppuccin/xresources catppuccin/konsole catppuccin/tilix catppuccin/terminator catppuccin/gnome-terminal
+catppuccin/emacs catppuccin/micro catppuccin/dircolors catppuccin/fastfetch catppuccin/grub catppuccin/plymouth
+dracula/alacritty dracula/kitty dracula/wezterm dracula/bat dracula/fzf dracula/starship
+dracula/zsh-syntax-highlighting dracula/rofi dracula/fish dracula/i3 dracula/sway dracula/polybar
+dracula/xresources dracula/konsole dracula/terminator dracula/tilix dracula/foot dracula/lazygit dracula/btop
+nordtheme/alacritty nordtheme/kitty nordtheme/konsole nordtheme/dircolors nordtheme/xresources
+nordtheme/gnome-terminal nordtheme/tilix rose-pine/alacritty rose-pine/kitty rose-pine/wezterm rose-pine/foot
+rose-pine/tmux rose-pine/bat rose-pine/fzf rose-pine/starship rose-pine/ghostty rose-pine/i3 rose-pine/polybar
+rose-pine/rofi rose-pine/waybar rose-pine/btop rose-pine/lazygit alacritty/alacritty-theme dexpota/kitty-themes
+Gogh-Co/Gogh tinted-theming/schemes mbadolato/iTerm2-Color-Schemes morhetz/gruvbox-contrib
+[tool]
+rupa-z=rupa/z clvv/fasd wting/autojump skywind3000/z.lua tldr-pages=tldr-pages/tldr awslabs/git-secrets
+tj-n=tj/n nodenv/node-build pyenv/pyenv-virtualenv shellspec/shellspec kward/shunit2 dylanaraps/neofetch
+dylanaraps/fff dylanaraps/pash dylanaraps/pure-sh-bible sdkman/sdkman-cli
