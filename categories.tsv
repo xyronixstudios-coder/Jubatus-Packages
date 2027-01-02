@@ -1,0 +1,309 @@
+vim-sneak	Vim plugins
+vim-easymotion	Vim plugins
+vim-mundo	Vim plugins
+vim-peekaboo	Vim plugins
+vim-slash	Vim plugins
+vim-indent-guides	Vim plugins
+vim-rooter	Vim plugins
+vim-obsession	Vim plugins
+vim-dispatch	Vim plugins
+vim-projectionist	Vim plugins
+vim-rhubarb	Vim plugins
+vim-speeddating	Vim plugins
+vim-endwise	Vim plugins
+vim-ragtag	Vim plugins
+vim-jdaddy	Vim plugins
+vim-scriptease	Vim plugins
+vim-sleuth	Vim plugins
+vim-tbone	Vim plugins
+vim-rsi	Vim plugins
+vim-characterize	Vim plugins
+vim-dadbod	Vim plugins
+vim-git	Vim plugins
+vim-apathy	Vim plugins
+vim-ultisnips	Vim plugins
+vim-snippets	Vim plugins
+vim-lsp	Vim plugins
+vim-lsp-settings	Vim plugins
+vim-asyncomplete	Vim plugins
+vim-grepper	Vim plugins
+vim-far	Vim plugins
+vim-ctrlsf	Vim plugins
+vim-ferret	Vim plugins
+vim-gutentags	Vim plugins
+vim-tabular	Vim plugins
+vim-delimitmate	Vim plugins
+vim-auto-pairs	Vim plugins
+vim-closetag	Vim plugins
+vim-emmet	Vim plugins
+vim-css-color	Vim plugins
+vim-css3-syntax	Vim plugins
+vim-javascript	Vim plugins
+vim-typescript	Vim plugins
+vim-jsx-pretty	Vim plugins
+vim-json	Vim plugins
+vim-yaml	Vim plugins
+vim-toml	Vim plugins
+vim-terraform	Vim plugins
+vim-python-syntax	Vim plugins
+vim-jedi	Vim plugins
+vim-python-pep8-indent	Vim plugins
+vim-ruby	Vim plugins
+vim-vimtex	Vim plugins
+vim-vimwiki	Vim plugins
+vim-everforest	Vim plugins
+vim-gruvbox-material	Vim plugins
+vim-sonokai	Vim plugins
+vim-edge	Vim plugins
+vim-onedark	Vim plugins
+vim-colors-solarized	Vim plugins
+vim-molokai	Vim plugins
+vim-jellybeans	Vim plugins
+vim-papercolor-theme	Vim plugins
+vim-seoul256	Vim plugins
+vim-zenburn	Vim plugins
+vim-ayu	Vim plugins
+vim-material	Vim plugins
+vim-moonfly-colors	Vim plugins
+vim-nightfly-colors	Vim plugins
+vim-nord	Vim plugins
+vim-one	Vim plugins
+vim-iceberg	Vim plugins
+vim-base16	Vim plugins
+vim-gruvbox8	Vim plugins
+vim-onehalf	Vim plugins
+vim-devicons	Vim plugins
+vim-oceanic-next	Vim plugins
+vim-apprentice	Vim plugins
+vim-hybrid	Vim plugins
+nvim-flash	Neovim plugins
+nvim-noice	Neovim plugins
+nvim-todo-comments	Neovim plugins
+nvim-lazydev	Neovim plugins
+nvim-persistence	Neovim plugins
+nvim-snacks	Neovim plugins
+nvim-twilight	Neovim plugins
+nvim-zen-mode	Neovim plugins
+nvim-edgy	Neovim plugins
+nvim-neodev	Neovim plugins
+nvim-web-devicons	Neovim plugins
+nvim-indent-blankline	Neovim plugins
+nvim-notify	Neovim plugins
+nvim-dap-ui	Neovim plugins
+nvim-dap	Neovim plugins
+nvim-neotest	Neovim plugins
+nvim-popup	Neovim plugins
+nvim-harpoon	Neovim plugins
+nvim-leap	Neovim plugins
+nvim-surround	Neovim plugins
+nvim-comment	Neovim plugins
+nvim-mini	Neovim plugins
+nvim-lspsaga	Neovim plugins
+nvim-mason	Neovim plugins
+nvim-mason-lspconfig	Neovim plugins
+nvim-none-ls	Neovim plugins
+nvim-rustaceanvim	Neovim plugins
+nvim-crates	Neovim plugins
+nvim-treesitter-textobjects	Neovim plugins
+nvim-treesitter-context	Neovim plugins
+nvim-cmp-nvim-lsp	Neovim plugins
+nvim-cmp-buffer	Neovim plugins
+nvim-cmp-path	Neovim plugins
+nvim-cmp-cmdline	Neovim plugins
+nvim-cmp-vsnip	Neovim plugins
+nvim-vim-vsnip	Neovim plugins
+nvim-luasnip	Neovim plugins
+nvim-cmp-luasnip	Neovim plugins
+nvim-friendly-snippets	Neovim plugins
+nvim-ufo	Neovim plugins
+nvim-bqf	Neovim plugins
+nvim-promise-async	Neovim plugins
+nvim-aerial	Neovim plugins
+nvim-dressing	Neovim plugins
+nvim-spectre	Neovim plugins
+nvim-fidget	Neovim plugins
+nvim-illuminate	Neovim plugins
+nvim-colorizer-lua	Neovim plugins
+nvim-bufferline	Neovim plugins
+nvim-telescope-ui-select	Neovim plugins
+nvim-telescope-file-browser	Neovim plugins
+nvim-project	Neovim plugins
+nvim-alpha	Neovim plugins
+nvim-dashboard	Neovim plugins
+nvim-go	Neovim plugins
+nvim-ts-autotag	Neovim plugins
+nvim-ts-context-commentstring	Neovim plugins
+nvim-matchup	Neovim plugins
+nvim-sandwich	Neovim plugins
+nvim-lazygit	Neovim plugins
+nvim-neo-tree	Neovim plugins
+nvim-nui	Neovim plugins
+nvim-lsp-status	Neovim plugins
+nvim-lspkind	Neovim plugins
+nvim-lsp-signature	Neovim plugins
+nvim-navic	Neovim plugins
+nvim-barbecue	Neovim plugins
+nvim-nightfox	Neovim plugins
+nvim-kanagawa	Neovim plugins
+nvim-github-nvim-theme	Neovim plugins
+nvim-onedark	Neovim plugins
+nvim-gruvbox	Neovim plugins
+nvim-rose-pine	Neovim plugins
+nvim-nord	Neovim plugins
+nvim-material	Neovim plugins
+nvim-dracula	Neovim plugins
+nvim-onedarkpro	Neovim plugins
+nvim-oxocarbon	Neovim plugins
+nvim-lazyvim	Neovim plugins
+nvim-lazyvim-starter	Neovim plugins
+nvim-nvchad	Neovim plugins
+nvim-astronvim	Neovim plugins
+zsh-zinit	Zsh plugins and themes
+zsh-zplug	Zsh plugins and themes
+zsh-antidote	Zsh plugins and themes
+zsh-antigen	Zsh plugins and themes
+zsh-prezto	Zsh plugins and themes
+zsh-autocomplete	Zsh plugins and themes
+zsh-agkozak-zsh-prompt	Zsh plugins and themes
+zsh-alias-tips	Zsh plugins and themes
+zsh-fzf-zsh-plugin	Zsh plugins and themes
+zsh-nvm	Zsh plugins and themes
+zsh-evalcache	Zsh plugins and themes
+zsh-fz	Zsh plugins and themes
+zsh-enhancd	Zsh plugins and themes
+zsh-colored-man-pages	Zsh plugins and themes
+zsh-sudo	Zsh plugins and themes
+zsh-history-search-multi-word	Zsh plugins and themes
+zsh-per-directory-history	Zsh plugins and themes
+zsh-auto-notify	Zsh plugins and themes
+zsh-alien	Zsh plugins and themes
+zsh-geometry	Zsh plugins and themes
+zsh-typewritten	Zsh plugins and themes
+zsh-agnoster-zsh-theme	Zsh plugins and themes
+zsh-bullet-train-zsh	Zsh plugins and themes
+zsh-lambda-mod-zsh-theme	Zsh plugins and themes
+tmux-logging	Tmux plugins
+tmux-battery	Tmux plugins
+tmux-cpu	Tmux plugins
+tmux-online-status	Tmux plugins
+tmux-urlview	Tmux plugins
+tmux-fpp	Tmux plugins
+tmux-sidebar	Tmux plugins
+tmux-example-plugin	Tmux plugins
+tmux-vim-tmux-navigator	Tmux plugins
+tmux-tilish	Tmux plugins
+tmux-plugin-sysstat	Tmux plugins
+tmux-jump	Tmux plugins
+tmux-fzf-url	Tmux plugins
+fish-fisher	Fish plugins
+fish-nvm	Fish plugins
+fish-autopair	Fish plugins
+fish-fzf	Fish plugins
+fish-tide	Fish plugins
+fish-done	Fish plugins
+fish-z	Fish plugins
+fish-oh-my-fish	Fish plugins
+fish-abbreviation-tips	Fish plugins
+fish-puffer	Fish plugins
+fish-bass	Fish plugins
+fish-pisces	Fish plugins
+bash-preexec	Bash plugins
+bash-complete-alias	Bash plugins
+bash-completion	Bash plugins
+bash-bats-support	Bash plugins
+bash-bats-assert	Bash plugins
+bash-bats-file	Bash plugins
+bash-anyenv	Bash plugins
+bash-jenv	Bash plugins
+catppuccin-alacritty	Terminal and desktop themes
+catppuccin-kitty	Terminal and desktop themes
+catppuccin-wezterm	Terminal and desktop themes
+catppuccin-bat	Terminal and desktop themes
+catppuccin-btop	Terminal and desktop themes
+catppuccin-fzf	Terminal and desktop themes
+catppuccin-lazygit	Terminal and desktop themes
+catppuccin-starship	Terminal and desktop themes
+catppuccin-zsh-syntax-highlighting	Terminal and desktop themes
+catppuccin-rofi	Terminal and desktop themes
+catppuccin-waybar	Terminal and desktop themes
+catppuccin-hyprland	Terminal and desktop themes
+catppuccin-foot	Terminal and desktop themes
+catppuccin-ghostty	Terminal and desktop themes
+catppuccin-fish	Terminal and desktop themes
+catppuccin-i3	Terminal and desktop themes
+catppuccin-sway	Terminal and desktop themes
+catppuccin-polybar	Terminal and desktop themes
+catppuccin-dunst	Terminal and desktop themes
+catppuccin-mako	Terminal and desktop themes
+catppuccin-helix	Terminal and desktop themes
+catppuccin-zellij	Terminal and desktop themes
+catppuccin-yazi	Terminal and desktop themes
+catppuccin-k9s	Terminal and desktop themes
+catppuccin-delta	Terminal and desktop themes
+catppuccin-bottom	Terminal and desktop themes
+catppuccin-cava	Terminal and desktop themes
+catppuccin-mpv	Terminal and desktop themes
+catppuccin-xresources	Terminal and desktop themes
+catppuccin-konsole	Terminal and desktop themes
+catppuccin-tilix	Terminal and desktop themes
+catppuccin-terminator	Terminal and desktop themes
+catppuccin-gnome-terminal	Terminal and desktop themes
+catppuccin-emacs	Terminal and desktop themes
+catppuccin-micro	Terminal and desktop themes
+catppuccin-grub	Terminal and desktop themes
+catppuccin-plymouth	Terminal and desktop themes
+dracula-alacritty	Terminal and desktop themes
+dracula-kitty	Terminal and desktop themes
+dracula-wezterm	Terminal and desktop themes
+dracula-fzf	Terminal and desktop themes
+dracula-starship	Terminal and desktop themes
+dracula-zsh-syntax-highlighting	Terminal and desktop themes
+dracula-rofi	Terminal and desktop themes
+dracula-fish	Terminal and desktop themes
+dracula-i3	Terminal and desktop themes
+dracula-polybar	Terminal and desktop themes
+dracula-xresources	Terminal and desktop themes
+dracula-konsole	Terminal and desktop themes
+dracula-terminator	Terminal and desktop themes
+dracula-tilix	Terminal and desktop themes
+dracula-foot	Terminal and desktop themes
+dracula-lazygit	Terminal and desktop themes
+nordtheme-alacritty	Terminal and desktop themes
+nordtheme-konsole	Terminal and desktop themes
+nordtheme-dircolors	Terminal and desktop themes
+nordtheme-xresources	Terminal and desktop themes
+nordtheme-gnome-terminal	Terminal and desktop themes
+nordtheme-tilix	Terminal and desktop themes
+rose-pine-alacritty	Terminal and desktop themes
+rose-pine-kitty	Terminal and desktop themes
+rose-pine-foot	Terminal and desktop themes
+rose-pine-tmux	Terminal and desktop themes
+rose-pine-fzf	Terminal and desktop themes
+rose-pine-starship	Terminal and desktop themes
+rose-pine-ghostty	Terminal and desktop themes
+rose-pine-i3	Terminal and desktop themes
+rose-pine-polybar	Terminal and desktop themes
+rose-pine-rofi	Terminal and desktop themes
+rose-pine-waybar	Terminal and desktop themes
+rose-pine-btop	Terminal and desktop themes
+rose-pine-lazygit	Terminal and desktop themes
+alacritty-theme	Terminal and desktop themes
+dexpota-kitty-themes	Terminal and desktop themes
+gogh-co-gogh	Terminal and desktop themes
+tinted-theming-schemes	Terminal and desktop themes
+morhetz-gruvbox-contrib	Terminal and desktop themes
+rupa-z	Developer scripts and tools
+fasd	Developer scripts and tools
+autojump	Developer scripts and tools
+z-lua	Developer scripts and tools
+git-secrets	Developer scripts and tools
+tj-n	Developer scripts and tools
+node-build	Developer scripts and tools
+pyenv-virtualenv	Developer scripts and tools
+shellspec	Developer scripts and tools
+shunit2	Developer scripts and tools
+neofetch	Developer scripts and tools
+fff	Developer scripts and tools
+pash	Developer scripts and tools
+pure-sh-bible	Developer scripts and tools
+sdkman-cli	Developer scripts and tools

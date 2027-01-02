@@ -1,0 +1,12 @@
+nvim-hop: derleme başarısız: curl: (22) The requested URL returned error: 404 
+catppuccin-glow: derleme başarısız: curl: (22) The requested URL returned error: 404 
+catppuccin-dircolors: derleme başarısız: curl: (22) The requested URL returned error: 404 
+catppuccin-fastfetch: derleme başarısız: curl: (22) The requested URL returned error: 404 
+dracula-bat: derleme başarısız: curl: (22) The requested URL returned error: 404 
+dracula-sway: derleme başarısız: curl: (22) The requested URL returned error: 404 
+dracula-btop: derleme başarısız: curl: (22) The requested URL returned error: 404 
+nordtheme-kitty: derleme başarısız: curl: (22) The requested URL returned error: 404 
+rose-pine-wezterm: derleme başarısız: curl: (22) The requested URL returned error: 404 
+rose-pine-bat: derleme başarısız: curl: (22) The requested URL returned error: 404 
+mbadolato-iterm2-color-schemes: derleme başarısız: anlık görüntü çok büyük (260 MB) 
+tldr-pages: derleme başarısız: anlık görüntü çok büyük (178 MB) 

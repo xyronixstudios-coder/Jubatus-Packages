@@ -1,0 +1,14 @@
+cargo-spellcheck (i386): dinamik bağlı (statik değil): usr/local/bin/cargo-spellcheck
+ddrescue (amd64): dinamik bağlı (statik değil): usr/local/bin/ddrescuelog
+ddrescue (i386): dinamik bağlı (statik değil): usr/local/bin/ddrescuelog
+ed (amd64): dinamik bağlı (statik değil): usr/local/bin/ed
+ed (i386): dinamik bağlı (statik değil): usr/local/bin/ed
+fx (amd64): dosya çakışması: /usr/local/bin/fx (felix ile)
+fx (i386): dosya çakışması: /usr/local/bin/fx (felix ile)
+gdu (amd64): dosya çakışması: /usr/local/bin/gdu (coreutils ile)
+gdu (i386): dosya çakışması: /usr/local/bin/gdu (coreutils ile)
+gfold (amd64): dosya çakışması: /usr/local/bin/gfold (coreutils ile)
+gfold (i386): dosya çakışması: /usr/local/bin/gfold (coreutils ile)
+nvim-luasnip (all): mimariden bağımsız pakette ELF var: usr/local/share/nvim/site/pack/jps/start/nvim-luasnip/tests/parsers/lua_07_09.so
+xz (amd64): dinamik bağlı (statik değil): usr/local/bin/lzmainfo
+xz (i386): dinamik bağlı (statik değil): usr/local/bin/lzmainfo
